@@ -65,9 +65,9 @@ const skills = {
 
 const education = [
   {
-    degree: "B.Sc. Computer Engineering",
-    institution: "University of Buea",
-    year: "2024",
+    degree: "B.Eng. Computer Engineering",
+    institution: "Faculty of Engineering and Technology, University of Buea",
+    year: "2018 – 2022",
     description: "Strong foundation in computer science and engineering principles",
   },
 ]
