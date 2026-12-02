@@ -44,7 +44,7 @@ const experiences = [
   {
     title: "Backend and Mobile Developer",
     company: "Iknite Studio",
-    period: "2022 - 2023",
+    period: "04/2022 - 2023",
     description:
       "Developed backend services, REST APIs, mobile features, and React/Next.js dashboards for supply-chain and voting products.",
     achievements: [
