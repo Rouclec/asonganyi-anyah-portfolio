@@ -53,11 +53,21 @@ const experiences = [
       "Contributed to mobile features, real-time updates, data models, and maintainable product interfaces",
     ],
   },
+  {
+    title: "Software Engineering Intern (academic internship)",
+    company: "Iknite Studio",
+    period: "09/2021 - 03/2022",
+    description:
+      "Academic internship during the final year of the B.Eng., working on backend features for a live production application.",
+    achievements: [
+      "Contributed backend features to Bohikor, a live production application, using Java and Spring Boot",
+    ],
+  },
 ]
 
 const skills = {
   frontend: ["React", "Next.js", "React Native", "Expo", "TypeScript", "Tailwind CSS"],
-  backend: ["Node.js", "Go", "Express", "gRPC", "Protobuf", "Microservices", "REST APIs"],
+  backend: ["Node.js", "Go", "Express", "gRPC", "Protobuf", "Microservices", "REST APIs", "Java (Spring Boot)"],
   databases: ["PostgreSQL", "MongoDB", "Firebase"],
   devops: ["Docker", "CI/CD", "GitHub Actions", "AWS", "CloudFormation"],
   tools: ["Git", "GitHub", "Jest", "Maestro", "Agile", "WebSockets", "Secure APIs"],
