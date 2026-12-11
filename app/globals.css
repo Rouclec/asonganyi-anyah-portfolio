@@ -804,6 +804,12 @@ html:not(.dark) {
   .portfolio-timeline-main ul { display: grid; gap: 0.7rem; margin-top: 1.5rem; padding: 0; list-style: none; }
   .portfolio-timeline-main li { position: relative; max-width: 48rem; padding-left: 1.3rem; color: #d7e0e9; line-height: 1.55; }
   .portfolio-timeline-main li::before { content: ""; position: absolute; top: 0.6em; left: 0; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--portfolio-primary); }
+  .portfolio-additional-experience-section { border-top: 1px solid var(--portfolio-border); padding: 6rem 0 7rem; }
+  .portfolio-additional-experience { display: grid; grid-template-columns: minmax(16rem, 0.55fr) minmax(0, 1fr); gap: 4rem; margin-top: 4rem; border-top: 1px solid var(--portfolio-border); padding-top: 2.5rem; }
+  .portfolio-additional-experience h3 { margin-top: 0.8rem; color: #ffffff; font-size: clamp(2rem, 4vw, 3.6rem); letter-spacing: -0.07em; line-height: 0.92; }
+  .portfolio-additional-experience-description { max-width: 42rem; color: #aab6c4; line-height: 1.7; }
+  .portfolio-additional-experience-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.5rem; }
+  .portfolio-additional-experience-tags span { border-bottom: 1px solid var(--portfolio-border); padding-bottom: 0.35rem; color: #d7e0e9; font-size: 0.78rem; }
   .portfolio-skills-section { border-top: 1px solid var(--portfolio-border); padding: 6rem 0 7rem; }
   .portfolio-skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; margin-top: 4rem; }
   .portfolio-skill-group > div { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
@@ -857,6 +863,7 @@ html:not(.dark) {
   html:not(.dark) .portfolio-page .portfolio-project-copy h2,
   html:not(.dark) .portfolio-page .portfolio-story-block h2,
   html:not(.dark) .portfolio-page .portfolio-timeline-main h3,
+  html:not(.dark) .portfolio-page .portfolio-additional-experience h3,
   html:not(.dark) .portfolio-page .portfolio-education-row h2,
   html:not(.dark) .portfolio-page .portfolio-form-success h2 { color: var(--site-text); }
 
@@ -870,12 +877,14 @@ html:not(.dark) {
   html:not(.dark) .portfolio-page .portfolio-project-subtitle,
   html:not(.dark) .portfolio-page .portfolio-story-block p:last-child,
   html:not(.dark) .portfolio-page .portfolio-timeline-description,
+  html:not(.dark) .portfolio-page .portfolio-additional-experience-description,
   html:not(.dark) .portfolio-page .portfolio-education-row p,
   html:not(.dark) .portfolio-page .portfolio-form-success p:last-child { color: var(--site-muted); }
 
   html:not(.dark) .portfolio-home .portfolio-work-section,
   html:not(.dark) .portfolio-page .portfolio-project-index,
   html:not(.dark) .portfolio-page .portfolio-experience-section,
+  html:not(.dark) .portfolio-page .portfolio-additional-experience-section,
   html:not(.dark) .portfolio-page .portfolio-contact-section { background: var(--site-surface); }
 
   html:not(.dark) .portfolio-home .portfolio-card:hover { background: linear-gradient(180deg, #eef5fc 0%, #d7e8fb 145%); }
@@ -894,6 +903,7 @@ html:not(.dark) {
   html:not(.dark) .portfolio-page .portfolio-project-link-label,
   html:not(.dark) .portfolio-page .portfolio-timeline-main li { color: var(--site-text); }
   html:not(.dark) .portfolio-page .portfolio-timeline-main li::before { background: var(--site-primary); }
+  html:not(.dark) .portfolio-page .portfolio-additional-experience-tags span { color: var(--site-text); }
   html:not(.dark) .portfolio-page .portfolio-tech-list span { border-color: var(--site-border); color: var(--site-muted); }
   html:not(.dark) .portfolio-page .portfolio-contact-form input,
   html:not(.dark) .portfolio-page .portfolio-contact-form textarea { border-color: #b7c8d8; color: var(--site-text); }
@@ -943,6 +953,7 @@ html:not(.dark) {
     .portfolio-screenshot-section { padding: 4.5rem 0 5rem; }
     .portfolio-screenshot-grid { grid-template-columns: 1fr; }
     .portfolio-timeline-row { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0 3rem; }
+    .portfolio-additional-experience { grid-template-columns: 1fr; gap: 1.5rem; }
     .portfolio-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
     .portfolio-education-row { align-items: flex-start; flex-direction: column; }
     .portfolio-contact-grid { grid-template-columns: 1fr; gap: 4rem; }

@@ -24,18 +24,6 @@ const experiences = [
     ],
   },
   {
-    title: "Remote Full-Stack Developer",
-    company: "Camsol / GasVisor",
-    period: "11/2022 — 11/2024",
-    description: "Worked on an IoT-driven gas monitoring platform for homes and enterprises, supporting real-time telemetry, alerts, and automated ordering workflows.",
-    achievements: [
-      "Integrated real-time sensor telemetry and alerting flows for gas level monitoring across devices",
-      "Implemented automated ordering workflows to trigger refills based on thresholds and customer rules",
-      "Built and maintained APIs and dashboards for device management, monitoring, and incident visibility",
-      "Improved reliability and observability of data ingestion and event processing for production usage",
-    ],
-  },
-  {
     title: "Backend / Mobile Developer",
     company: "Iknite Studio",
     period: "04/2022 — 2023",
@@ -63,6 +51,14 @@ const skills = {
   practice: ["Git", "Jest", "Maestro", "Agile", "WebSockets", "Secure APIs"],
 }
 
+const additionalExperience = {
+  title: "Remote Full-Stack Developer",
+  company: "Camsol / GasVisor",
+  period: "11/2022 — 11/2024",
+  description: "Worked on an IoT gas-monitoring platform for homes and businesses, connecting device data to alerts, dashboards, and automated refill workflows.",
+  tags: ["IoT gas monitoring", "APIs", "Telemetry", "Operational dashboards"],
+}
+
 export default function ExperiencePage() {
   return (
     <main className="portfolio-page">
@@ -85,6 +81,26 @@ export default function ExperiencePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="portfolio-additional-experience-section">
+        <div className="portfolio-shell">
+          <div className="portfolio-section-heading portfolio-experience-heading">
+            <div><p className="portfolio-kicker">ADDITIONAL PRODUCT EXPERIENCE</p><h2 className="portfolio-section-title">Systems that run in the real world.</h2></div>
+            <p className="portfolio-section-copy">Work that sits outside the featured project set.</p>
+          </div>
+          <article className="portfolio-additional-experience">
+            <div>
+              <p className="portfolio-kicker">{additionalExperience.company}</p>
+              <h3>{additionalExperience.title}</h3>
+              <p className="portfolio-timeline-period">{additionalExperience.period}</p>
+            </div>
+            <div>
+              <p className="portfolio-additional-experience-description">{additionalExperience.description}</p>
+              <div className="portfolio-additional-experience-tags">{additionalExperience.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </div>
+          </article>
         </div>
       </section>
 
