@@ -5,6 +5,28 @@ import { ArrowUpRight } from "lucide-react"
 const projects = [
   {
     number: "01",
+    id: "itamba",
+    category: "LEGAL / OFFLINE-FIRST",
+    title: "Itamba",
+    subtitle: "Legal research without a reliable connection",
+    description:
+      "An offline-first legal information platform that keeps research available in the moments connectivity cannot be assumed — across mobile and web.",
+    stack: "React Native · Web · Sync · Go",
+    mockup: "/mockups/itamba-cross-platform-v2.png",
+  },
+  {
+    number: "02",
+    id: "cliqvotes",
+    category: "VOTING / EVENTS",
+    title: "CliqVotes",
+    subtitle: "Voting, payments, and live campaigns",
+    description:
+      "A voting platform for awards and festivals — web and WhatsApp voting, Mobile Money payments, live Host HQ operations, and public campaigns.",
+    stack: "Realtime · Payments · Host HQ · Next.js",
+    mockup: "/mockups/cliqvotes-cross-platform-v8-clean.png",
+  },
+  {
+    number: "03",
     id: "vsorpay",
     category: "PAYMENTS / PLATFORM",
     title: "VsorPay",
@@ -15,7 +37,7 @@ const projects = [
     mockup: "/mockups/vsorpay-cross-platform-v2.png",
   },
   {
-    number: "02",
+    number: "04",
     id: "foodhouse",
     category: "LOGISTICS / REAL-TIME",
     title: "FoodHouse",
@@ -26,18 +48,7 @@ const projects = [
     mockup: "/mockups/foodhouse-cross-platform-v3.png",
   },
   {
-    number: "03",
-    id: "itamba",
-    category: "LEGAL / OFFLINE-FIRST",
-    title: "Itamba",
-    subtitle: "Legal research without a reliable connection",
-    description:
-      "An offline-first legal information platform that keeps research available in the moments connectivity cannot be assumed.",
-    stack: "React Native · Go · Firebase · Sync",
-    mockup: "/mockups/itamba-cross-platform-v2.png",
-  },
-  {
-    number: "04",
+    number: "05",
     id: "cassvita",
     category: "AGRICULTURE / OPERATIONS",
     title: "CassVita",

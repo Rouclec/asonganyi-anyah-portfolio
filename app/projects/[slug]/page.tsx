@@ -4,35 +4,62 @@ import { Apple, ArrowLeft, ArrowUpRight, Github, Globe, Smartphone } from "lucid
 import { notFound } from "next/navigation"
 
 const projects = {
-  foodhouse: {
-    number: "02",
-    category: "LOGISTICS / REAL-TIME",
-    title: "FoodHouse",
-    subtitle: "The operational layer behind delivery",
+  itamba: {
+    number: "01",
+    category: "LEGAL / OFFLINE-FIRST",
+    title: "Itamba",
+    subtitle: "Legal research without a reliable connection",
     description:
-      "A multi-platform foodstuff delivery system connecting buyers and sellers through a practical mobile experience and an operations dashboard built for the work behind every order.",
+      "An offline-first legal information platform for lawyers and law students who need research to remain available when connectivity cannot be assumed — on mobile and on the web.",
     challenge:
-      "The product had to keep buyers, vendors, and delivery operations moving together while orders changed in real time. That meant live status updates, inventory awareness, delivery locations, and payments across mobile and web.",
+      "The product had to work offline while keeping data consistent across mobile and web. Sync could not be an afterthought: it was the product’s central promise.",
     solution:
-      "Led end-to-end development of React Native and Expo apps, Go services with REST and WebSocket support, and a Next.js admin dashboard. I also helped shape the AWS infrastructure, CI/CD workflow, and review practices that kept the system maintainable as the team grew.",
+      "Led mobile architecture and synchronization strategy with React Native/Expo, contributed to the web app experience, and collaborated with design on Figma-to-production UI. Backend involvement was lighter; the heavier lift was client architecture, sync behavior, and polished responsive surfaces for launch.",
     impact:
-      "A multi-platform delivery ecosystem with clearer operational visibility, real-time order updates, and a foundation the team could continue extending.",
-    technologies: ["React Native", "Expo", "Go", "Next.js", "PostgreSQL", "WebSockets", "AWS", "CI/CD"],
+      "Uninterrupted legal content access in low-connectivity environments, with a synchronization model that can support future product features. Live at itamba.net as the product prepares for market.",
+    technologies: ["React Native", "Expo", "Web", "Go", "Firebase", "PostgreSQL", "Offline-first", "Data sync"],
     links: {
-      android: "https://play.google.com/store/apps/details?id=com.foodhousecmr.foodhouse",
-      ios: "https://apps.apple.com/us/app/foodhouse-cm/id6747904153",
-      web: "https://foodhouse-admin-dashboard-bfsc.vercel.app/",
+      android: "https://play.google.com/store/apps/details?id=com.iknite.itambamobile",
+      ios: "https://apps.apple.com/us/app/itamba-legal/id6752248222",
+      web: "https://itamba.net",
     },
-    mockup: "/mockups/foodhouse-cross-platform-v3.png",
+    mockup: "/mockups/itamba-cross-platform-v2.png",
     screenshots: [
-      { src: "/foodhouse/dashboard.png", alt: "FoodHouse operations dashboard", portrait: false },
-      { src: "/foodhouse/order-details.png", alt: "FoodHouse order details", portrait: false },
-      { src: "/foodhouse/product-details.png", alt: "FoodHouse product details", portrait: true },
-      { src: "/foodhouse/track-order.png", alt: "FoodHouse order tracking", portrait: true },
+      { src: "/itamba/web-library.png", alt: "Itamba web library", portrait: false },
+      { src: "/itamba/web-bookmarks.png", alt: "Itamba web bookmarks", portrait: false },
+      { src: "/itamba/library.png", alt: "Itamba mobile library", portrait: true },
+      { src: "/itamba/article-details.png", alt: "Itamba article details", portrait: true },
+    ],
+  },
+  cliqvotes: {
+    number: "02",
+    category: "VOTING / EVENTS",
+    title: "CliqVotes",
+    subtitle: "Voting, payments, and live campaigns",
+    description:
+      "A platform for awards and festival voting — fans vote on the web or WhatsApp, payments stay visible, and organizers run campaigns from Host HQ.",
+    challenge:
+      "Event voting has to feel instant for fans and trustworthy for organizers: payments, receipts, categories/nominees, and a control room that still works when traffic spikes.",
+    solution:
+      "Built and iterated on the public voting experience and Host HQ operations surfaces, including campaign setup, category/nominee management, and admin overview for payments and live events. Worked from design systems into pixel-accurate UI alongside designers.",
+    impact:
+      "Completed CliqVotes campaigns recorded 64,577 votes and 2,852 successful payments across CIMFEST and CITAL. The public demo keeps those results separate from its illustrative event content.",
+    technologies: ["Next.js", "Realtime", "Mobile Money", "Payments", "Host HQ", "Admin analytics"],
+    links: {
+      android: "#",
+      ios: "#",
+      web: "https://cliqvotes.com",
+    },
+    mockup: "/mockups/cliqvotes-cross-platform-v8-clean.png",
+    screenshots: [
+      { src: "/cliqvotes/admin-overview.png", alt: "CliqVotes Host HQ admin overview", portrait: false },
+      { src: "/cliqvotes/cimfest-public-event.png", alt: "CliqVotes public event screen", portrait: false },
+      { src: "/cliqvotes/host-hq-cimfest-completed.png", alt: "CliqVotes completed CIMFEST Host HQ dashboard", portrait: false },
+      { src: "/cliqvotes/host-setup-categories.png", alt: "CliqVotes Host HQ category setup", portrait: false },
     ],
   },
   vsorpay: {
-    number: "01",
+    number: "03",
     category: "PAYMENTS / PLATFORM",
     title: "VsorPay",
     subtitle: "Cross-border money transfer infrastructure",
@@ -41,7 +68,7 @@ const projects = {
     challenge:
       "The platform needed a scalable service architecture, clear verification workflows, and dependable settlement tracking across borders without making the product feel complicated to use.",
     solution:
-      "Served as Team Lead for a 4–5 person engineering team. Designed Go microservices with gRPC and Protobuf, type-safe SQLC queries, automated pipelines, and a React Native/Expo client supported by Jest and Maestro coverage.",
+      "Served as Team Lead for a 4–5 person engineering team. Designed Go microservices with gRPC and Protobuf, type-safe SQLC queries, automated pipelines, and a React Native/Expo client supported by Jest and Maestro coverage. Collaborated with design on Figma-to-production UI.",
     impact:
       "A payment platform foundation with strongly typed services, tested transaction workflows, and release practices built for dependable iteration.",
     technologies: ["React Native", "Expo", "Go", "gRPC", "Protobuf", "PostgreSQL", "SQLC", "AWS", "CI/CD"],
@@ -58,35 +85,35 @@ const projects = {
       { src: "/vsorpay/payment-complete.png", alt: "VsorPay completed payment", portrait: true },
     ],
   },
-  itamba: {
-    number: "03",
-    category: "LEGAL / OFFLINE-FIRST",
-    title: "Itamba",
-    subtitle: "Legal research without a reliable connection",
+  foodhouse: {
+    number: "04",
+    category: "LOGISTICS / REAL-TIME",
+    title: "FoodHouse",
+    subtitle: "The operational layer behind delivery",
     description:
-      "An offline-first legal information platform for lawyers and law students who need research to remain available when connectivity cannot be assumed.",
+      "A multi-platform foodstuff delivery system connecting buyers and sellers through a practical mobile experience and an operations dashboard built for the work behind every order.",
     challenge:
-      "The mobile experience had to work offline while keeping data consistent across mobile and web. Sync could not be an afterthought: it was the product’s central promise.",
+      "The product had to keep buyers, vendors, and delivery operations moving together while orders changed in real time. That meant live status updates, inventory awareness, delivery locations, and payments across mobile and web.",
     solution:
-      "Led the architecture and synchronization strategy, building a React Native/Expo client, Go services, and Firebase-backed flows for unsynced and synced collections with timestamp-aware reconciliation.",
+      "Led end-to-end development of React Native and Expo apps, Go services with REST and WebSocket support, and a Next.js admin dashboard. I also helped shape the AWS infrastructure, CI/CD workflow, and review practices that kept the system maintainable as the team grew.",
     impact:
-      "Uninterrupted legal content access in low-connectivity environments, with a synchronization model that can support future product features.",
-    technologies: ["React Native", "Expo", "Go", "Firebase", "PostgreSQL", "AWS", "Offline-first", "Data sync"],
+      "A multi-platform delivery ecosystem with clearer operational visibility, real-time order updates, and a foundation the team could continue extending.",
+    technologies: ["React Native", "Expo", "Go", "Next.js", "PostgreSQL", "WebSockets", "AWS", "CI/CD"],
     links: {
-      android: "https://play.google.com/store/apps/details?id=com.iknite.itambamobile",
-      ios: "https://apps.apple.com/us/app/itamba-legal/id6752248222",
-      web: "https://itamba.net",
+      android: "https://play.google.com/store/apps/details?id=com.foodhousecmr.foodhouse",
+      ios: "https://apps.apple.com/us/app/foodhouse-cm/id6747904153",
+      web: "#",
     },
-    mockup: "/mockups/itamba-cross-platform-v2.png",
+    mockup: "/mockups/foodhouse-cross-platform-v3.png",
     screenshots: [
-      { src: "/itamba/web-library.png", alt: "Itamba web library", portrait: false },
-      { src: "/itamba/web-bookmarks.png", alt: "Itamba web bookmarks", portrait: false },
-      { src: "/itamba/library.png", alt: "Itamba mobile library", portrait: true },
-      { src: "/itamba/article-details.png", alt: "Itamba article details", portrait: true },
+      { src: "/foodhouse/dashboard.png", alt: "FoodHouse operations dashboard", portrait: false },
+      { src: "/foodhouse/order-details.png", alt: "FoodHouse order details", portrait: false },
+      { src: "/foodhouse/product-details.png", alt: "FoodHouse product details", portrait: true },
+      { src: "/foodhouse/track-order.png", alt: "FoodHouse order tracking", portrait: true },
     ],
   },
   cassvita: {
-    number: "04",
+    number: "05",
     category: "AGRICULTURE / OPERATIONS",
     title: "CassVita",
     subtitle: "A clearer view of agricultural supply chains",
@@ -99,7 +126,7 @@ const projects = {
     impact:
       "A flexible supply-chain platform for farmer management, purchase tracking, and operational reporting.",
     technologies: ["Next.js", "Node.js", "MongoDB", "AWS", "Data visualization", "REST APIs"],
-    links: { android: "#", ios: "#", web: "https://app.cassvita.com" },
+    links: { android: "#", ios: "#", web: "#" },
     mockup: "/mockups/cassvita-dashboard-studio.png",
     screenshots: [
       { src: "/cassvita/cover.png", alt: "CassVita dashboard", portrait: false },
