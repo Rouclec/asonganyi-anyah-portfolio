@@ -1,206 +1,161 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Braces,
-  Mail,
-  TestTube2,
-} from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 
-const engineeringStories = [
-  {
-    icon: Braces,
-    title: "Shared contracts",
-    description:
-      "Moved frontend and backend work into one repository and generated TypeScript clients from the Protobuf contract.",
-    href: "/projects/vsorpay",
-  },
-  {
-    icon: TestTube2,
-    title: "Repeatable mobile testing",
-    description:
-      "Researched Maestro and introduced a reusable flow for testing sign-in, setup, navigation, and core journeys.",
-    href: "/projects/vsorpay",
-  },
+const projects: Array<{
+  number: string
+  category: string
+  title: string
+  subtitle: string
+  stack: string
+  mockup: string
+  href: string
+}> = [
+  { number: "01", category: "PAYMENTS", title: "VsorPay", subtitle: "Cross-border transfers", stack: "Go · gRPC · reliability", mockup: "/mockups/vsorpay-cross-platform-v2.png", href: "/projects/vsorpay" },
+  { number: "02", category: "OPERATIONS", title: "FoodHouse", subtitle: "Orders, vendors, delivery", stack: "Go · WebSockets · AWS", mockup: "/mockups/foodhouse-cross-platform-v3.png", href: "/projects/foodhouse" },
+  { number: "03", category: "OFFLINE-FIRST", title: "Itamba", subtitle: "Legal research anywhere", stack: "Sync · resilience · Go", mockup: "/mockups/itamba-cross-platform-v2.png", href: "/projects/itamba" },
+  { number: "04", category: "SUPPLY CHAIN", title: "CassVita", subtitle: "Data and field operations", stack: "Node · MongoDB · dashboards", mockup: "/mockups/cassvita-dashboard-studio.png", href: "/projects/cassvita" },
 ]
 
-export default function Home() {
+function ProjectVisual({ project }: { project: (typeof projects)[number] }) {
   return (
-    <main>
-      <section className="mx-auto grid max-w-7xl gap-14 px-6 pb-20 pt-16 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:px-10 md:pb-28 md:pt-24">
-        <div className="flex flex-col justify-center">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            Engineering Manager at Iknite Studio
-          </p>
-          <h1 className="max-w-3xl text-[clamp(4.5rem,11vw,9.5rem)] font-black leading-[0.82] tracking-[-0.075em] text-[#16375c]">
-            Asonganyi
-            <br />
-            Anyah.
-          </h1>
-          <Link
-            href="#selected-work"
-            className="mt-12 inline-flex w-fit items-center gap-3 border-b-2 border-primary pb-2 text-lg font-semibold text-primary transition-colors hover:text-[#16375c]"
-          >
-            View selected work
-            <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
-          </Link>
-        </div>
+    <div className={`portfolio-visual portfolio-visual-${project.title.toLowerCase()}`} aria-hidden="true">
+      <Image src={project.mockup} alt="" fill sizes="(max-width: 768px) 90vw, 32rem" className="portfolio-generated-mockup" />
+    </div>
+  )
+}
 
-        <div className="flex flex-col justify-center border-l border-[#d7e2ec] pl-8 md:pl-14">
-          <p className="mb-8 max-w-lg font-serif text-3xl font-semibold leading-tight text-[#16375c] md:text-4xl">
-            How we kept two teams in sync
-          </p>
-          <div className="max-w-xl space-y-3">
-            {["Protobuf contract", "Generated TypeScript client", "Frontend type check"].map((label, index, nodes) => (
-              <div key={label}>
-                <div className="border border-[#16375c] px-5 py-4 text-center text-lg font-semibold text-[#16375c] md:text-xl">
-                  {label}
-                </div>
-                {index < nodes.length - 1 && (
-                  <div className="flex h-9 items-center justify-center text-primary">
-                    <ArrowDown aria-hidden="true" className="h-5 w-5" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 text-sm leading-relaxed text-foreground/65">
-            Backend contract changes became visible to the frontend at compile time.
-          </p>
-        </div>
-      </section>
+function CountUp({ value, prefix = "", suffix = "", startAt = 0 }: { value: number; prefix?: string; suffix?: string; startAt?: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [started, setStarted] = useState(false)
+  const [current, setCurrent] = useState(startAt)
 
-      <section id="selected-work" className="border-t border-[#d7e2ec]">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">Selected work</p>
-              <h2 className="font-serif text-5xl font-semibold tracking-tight text-[#16375c] md:text-7xl">
-                Work with consequences.
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline decoration-[#d7e2ec] underline-offset-8 hover:text-[#16375c]"
-            >
-              See all projects
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCurrent(value)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setStarted(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.5 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [value])
 
-          <article className="grid gap-10 border-y border-[#d7e2ec] py-10 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16 md:py-14">
-            <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">Itamba</p>
-              <h3 className="font-serif text-5xl font-semibold tracking-tight text-[#16375c] md:text-6xl">
-                Rebuilding a legal research interface.
-              </h3>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/70">
-                An offline-first legal research platform for lawyers and law students. I worked across the mobile app,
-                web client, backend services, and synchronization model.
-              </p>
-              <Link
-                href="/projects/itamba"
-                className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:text-[#16375c]"
-              >
-                Read the case study
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </div>
+  useEffect(() => {
+    if (!started) return
+    const duration = 900
+    const startTime = performance.now()
+    let animationFrame = 0
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCurrent(Math.round(startAt + (value - startAt) * eased))
+      if (progress < 1) animationFrame = requestAnimationFrame(tick)
+    }
+    animationFrame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(animationFrame)
+  }, [started, startAt, value])
 
-            <div className="grid gap-4 sm:grid-cols-[1.45fr_0.7fr]">
-              <div className="overflow-hidden border border-[#d7e2ec] bg-white">
-                <Image
-                  src="/itamba/web-library.png"
-                  alt="Itamba legal library web interface"
-                  width={1600}
-                  height={900}
-                  className="h-full w-full object-cover object-left-top"
-                />
-              </div>
-              <div className="overflow-hidden border border-[#d7e2ec] bg-white">
-                <Image
-                  src="/itamba/library.png"
-                  alt="Itamba legal library mobile interface"
-                  width={1200}
-                  height={1600}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+  return <span ref={ref}>{prefix}{new Intl.NumberFormat("en-US").format(current)}{suffix}</span>
+}
 
-      <section className="border-t border-[#d7e2ec] bg-[#f7faff]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[0.7fr_1.3fr] md:px-10 md:py-28">
-          <div className="relative mx-auto w-full max-w-sm self-start">
-            <div className="absolute -bottom-4 -left-4 h-full w-full border border-primary" aria-hidden="true" />
-            <Image
-              src="/profile.jpg"
-              alt="Portrait of Asonganyi Anyah"
-              width={1600}
-              height={1280}
-              className="relative aspect-[5/4] w-full object-cover object-center"
-            />
-          </div>
+export default function Home() {
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const isCarouselPaused = useRef(false)
+  const getCarouselStep = () => carouselRef.current?.querySelector<HTMLElement>(".portfolio-card")?.getBoundingClientRect().width ?? 360
+  const moveCarousel = (direction: "prev" | "next") => carouselRef.current?.scrollBy({ left: direction === "next" ? getCarouselStep() : -getCarouselStep(), behavior: "smooth" })
 
-          <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">A little context</p>
-            <h2 className="font-serif text-5xl font-semibold tracking-tight text-[#16375c] md:text-7xl">
-              I work close to the problem.
-            </h2>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/75">
-              <p>
-                I lead planning, architecture, code review, release readiness, incident follow-up, and team
-                development while staying close to implementation.
-              </p>
-              <p>
-                My strongest technical focus is backend and platform engineering with Go, Node.js, TypeScript,
-                PostgreSQL, gRPC, cloud delivery, CI/CD, and reliable data synchronization.
-              </p>
-            </div>
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-            <div className="mt-10 grid gap-4 border-t border-[#d7e2ec] pt-8 sm:grid-cols-2">
-              {engineeringStories.map((story) => {
-                const Icon = story.icon
-                return (
-                  <Link
-                    key={story.title}
-                    href={story.href}
-                    className="group border border-[#d7e2ec] bg-background p-5 transition-colors hover:border-primary"
-                  >
-                    <Icon aria-hidden="true" className="mb-6 h-6 w-6 text-primary" />
-                    <h3 className="font-semibold text-[#16375c]">{story.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/65">{story.description}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                      Read more <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                    </span>
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+    const interval = window.setInterval(() => {
+      if (isCarouselPaused.current) return
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth
+      const nextScroll = carousel.scrollLeft + (carousel.querySelector<HTMLElement>(".portfolio-card")?.getBoundingClientRect().width ?? 360)
+      carousel.scrollTo({ left: nextScroll >= maxScroll - 8 ? 0 : nextScroll, behavior: "smooth" })
+    }, 8000)
 
-      <section className="border-t border-[#d7e2ec]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-20 md:flex-row md:items-end md:justify-between md:px-10 md:py-28">
+    return () => window.clearInterval(interval)
+  }, [])
+
+  return (
+    <div className="portfolio-home">
+      <section className="portfolio-shell portfolio-hero">
+        <div className="portfolio-kicker">BACKEND / PLATFORM / ENGINEERING MANAGEMENT</div>
+        <div className="portfolio-hero-grid">
           <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">Next conversation</p>
-            <h2 className="max-w-2xl font-serif text-5xl font-semibold tracking-tight text-[#16375c] md:text-7xl">
-              Have a difficult system to make simpler?
-            </h2>
+            <h1 className="portfolio-title">I build systems<br />people can trust.</h1>
+            <p className="portfolio-lede">Backend systems, platform work, AI features, and the judgment required to make software useful in the real world.</p>
+            <a className="portfolio-primary-button" href="#work">Explore the work <ArrowDown aria-hidden="true" className="h-4 w-4" /></a>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex w-fit items-center gap-3 border-b-2 border-primary pb-2 text-lg font-semibold text-primary hover:text-[#16375c]"
-          >
-            <Mail aria-hidden="true" className="h-5 w-5" />
-            Get in touch
-          </Link>
+          <div className="portfolio-portrait-wrap">
+            <div className="portfolio-portrait-frame">
+              <Image src="/profile.jpg" alt="Portrait of Asonganyi Anyah" fill priority sizes="(max-width: 768px) 70vw, 300px" className="portfolio-portrait" />
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+
+      <section id="work" className="portfolio-section portfolio-work-section">
+        <div className="portfolio-shell">
+          <div className="portfolio-section-heading">
+            <div>
+              <h2 className="portfolio-section-title">Work I&apos;ve helped ship.</h2>
+            </div>
+          </div>
+          <div
+            className="portfolio-carousel-stage"
+            onMouseEnter={() => { isCarouselPaused.current = true }}
+            onMouseLeave={() => { isCarouselPaused.current = false }}
+          >
+            <div ref={carouselRef} className="portfolio-carousel" role="list" aria-label="Selected work">
+              {projects.map((project) => (
+                <article key={project.title} className="portfolio-card" role="listitem">
+                  <Link href={project.href} className="portfolio-card-link">
+                    <div className="portfolio-card-media"><ProjectVisual project={project} /></div>
+                    <div className="portfolio-card-body">
+                      <p className="portfolio-card-category">{project.number} / {project.category}</p>
+                      <h3 className="portfolio-card-title">{project.title}</h3>
+                      <p className="portfolio-card-subtitle">{project.subtitle}</p>
+                      <div className="portfolio-card-footer"><span>{project.stack}</span><span className="portfolio-card-icon"><ArrowUpRight aria-hidden="true" className="portfolio-card-icon-diagonal h-4 w-4" /><ArrowRight aria-hidden="true" className="portfolio-card-icon-right h-4 w-4" /></span></div>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="portfolio-carousel-controls portfolio-carousel-controls-overlay">
+              <button type="button" onClick={() => moveCarousel("prev")} aria-label="Previous project" className="portfolio-arrow-button"><ChevronLeft aria-hidden="true" className="h-6 w-6" /></button>
+              <button type="button" onClick={() => moveCarousel("next")} aria-label="Next project" className="portfolio-arrow-button"><ChevronRight aria-hidden="true" className="h-6 w-6" /></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="portfolio-shell portfolio-section portfolio-metrics-section">
+        <h2 className="portfolio-section-title">A few numbers that mean something.</h2>
+        <p className="portfolio-section-copy">A few signals from the work so far.</p>
+        <div className="portfolio-metrics-grid">
+          <div className="portfolio-metric"><strong><CountUp value={8000} suffix="+" /></strong><span>HOURS BUILDING SOFTWARE</span></div>
+          <div className="portfolio-metric"><strong><CountUp value={4} /></strong><span>FEATURED PLATFORMS</span></div>
+          <div className="portfolio-metric"><strong><CountUp value={5} prefix="4–" startAt={4} /></strong><span>ENGINEERS GUIDED</span></div>
+          <div className="portfolio-metric"><strong><CountUp value={3} /></strong><span>FOCUS AREAS</span></div>
+        </div>
+      </section>
+
+      <section className="portfolio-shell portfolio-cta-section">
+        <p className="portfolio-kicker">REMOTE WORK / THOUGHTFUL SYSTEMS / HARD PROBLEMS</p>
+        <div className="portfolio-cta-row"><h2 className="portfolio-cta-title">Let&apos;s build something useful.</h2><Link href="/contact" className="portfolio-primary-button">Get in touch <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link></div>
+      </section>
+    </div>
   )
 }

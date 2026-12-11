@@ -12,18 +12,18 @@ export function Footer() {
   ]
 
   const social = [
-    { icon: Github, href: "https://github.com/rouclec", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/asonganyi-rouclec-1baaba21b/", label: "LinkedIn" },
-    { icon: Mail, href: "mailto:anyahasonganyi97@gmail.com", label: "Email" },
+    { icon: Github, href: "https://github.com/rouclec", label: "GitHub", tone: "neutral" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/asonganyi-rouclec-1baaba21b/", label: "LinkedIn", tone: "linkedin" },
+    { icon: Mail, href: "mailto:anyahasonganyi97@gmail.com", label: "Email", tone: "neutral" },
   ]
 
   return (
-    <footer className="border-t border-[#d7e2ec] bg-[#f7faff]">
+    <footer className="portfolio-footer border-t">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Link href="/" className="text-2xl font-black tracking-[-0.08em] text-[#16375c] transition-colors hover:text-primary">
+            <Link href="/" className="portfolio-footer-mark text-2xl font-black tracking-[-0.08em] transition-colors">
               AA
             </Link>
             <p className="text-foreground/60 text-sm leading-relaxed">
@@ -90,10 +90,10 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-[#d7e2ec] bg-background p-2 transition-colors hover:border-primary hover:text-primary"
+                    className={`portfolio-footer-social border bg-background p-2 text-foreground/70 transition-colors ${item.tone === "linkedin" ? "hover:border-[#0A66C2] hover:text-[#0A66C2]" : "hover:border-primary hover:text-foreground"}`}
                     aria-label={item.label}
                   >
-                    <Icon className="w-5 h-5 text-foreground/60 hover:text-primary transition-colors" />
+                    <Icon className="h-5 w-5 transition-colors" />
                   </a>
                 )
               })}

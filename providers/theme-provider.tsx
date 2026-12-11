@@ -14,16 +14,27 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light")
+  const [theme, setTheme] = useState<Theme>("dark")
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as Theme | null
 
-    const newTheme = savedTheme || "light"
+    const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)")
+    const newTheme = savedTheme || (systemPrefersLight.matches ? "light" : "dark")
     setTheme(newTheme)
     applyTheme(newTheme)
     setMounted(true)
+
+    if (!savedTheme) {
+      const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+        const nextTheme = event.matches ? "light" : "dark"
+        setTheme(nextTheme)
+        applyTheme(nextTheme)
+      }
+      systemPrefersLight.addEventListener("change", handleSystemThemeChange)
+      return () => systemPrefersLight.removeEventListener("change", handleSystemThemeChange)
+    }
   }, [])
 
   const toggleTheme = () => {

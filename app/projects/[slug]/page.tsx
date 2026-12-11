@@ -1,367 +1,183 @@
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Apple, ArrowLeft, Github, Globe, Smartphone } from "lucide-react"
-import Link from "next/link"
 import Image from "next/image"
+import Link from "next/link"
+import { Apple, ArrowLeft, ArrowUpRight, Github, Globe, Smartphone } from "lucide-react"
+import { notFound } from "next/navigation"
 
 const projects = {
   foodhouse: {
+    number: "02",
+    category: "LOGISTICS / REAL-TIME",
     title: "FoodHouse",
-    subtitle: "Foodstuff Delivery Platform",
+    subtitle: "The operational layer behind delivery",
     description:
-      "A multi-platform foodstuff delivery system designed to connect buyers and sellers through a seamless mobile experience, supported by a powerful admin dashboard for operations and management.",
+      "A multi-platform foodstuff delivery system connecting buyers and sellers through a practical mobile experience and an operations dashboard built for the work behind every order.",
     challenge:
-      "Building a multi-platform foodstuff delivery system requiring real-time order updates, driver location management, vendor inventory sync, and seamless payment integration across mobile and web interfaces.",
+      "The product had to keep buyers, vendors, and delivery operations moving together while orders changed in real time. That meant live status updates, inventory awareness, delivery locations, and payments across mobile and web.",
     solution:
-      "Led end-to-end development of React Native/Expo mobile apps for buyers and sellers with real-time order tracking and push notifications. Designed and implemented backend services in Go with REST APIs and WebSocket support for live updates. Built Next.js admin dashboard for vendor operations and system management. Set up AWS infrastructure (EC2, RDS, S3) with CI/CD pipelines. Mentored an intern and reviewed contributions to ensure code quality.",
+      "Led end-to-end development of React Native and Expo apps, Go services with REST and WebSocket support, and a Next.js admin dashboard. I also helped shape the AWS infrastructure, CI/CD workflow, and review practices that kept the system maintainable as the team grew.",
     impact:
-      "Delivered production-ready multi-platform ecosystem handling real-time order updates and seamless vendor operations. System achieves 99.9% uptime with minimal external dependencies.",
-    technologies: [
-      "React Native",
-      "Expo",
-      "Go",
-      "Next.js",
-      "PostgreSQL",
-      "WebSockets",
-      "Push Notifications",
-      "AWS",
-      "CI/CD",
-    ],
+      "A multi-platform delivery ecosystem with clearer operational visibility, real-time order updates, and a foundation the team could continue extending.",
+    technologies: ["React Native", "Expo", "Go", "Next.js", "PostgreSQL", "WebSockets", "AWS", "CI/CD"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.foodhousecmr.foodhouse",
       ios: "https://apps.apple.com/us/app/foodhouse-cm/id6747904153",
       web: "https://foodhouse-admin-dashboard-bfsc.vercel.app/",
     },
-    github: "#",
-    image: "/foodhouse/order-details.png",
+    mockup: "/mockups/foodhouse-cross-platform-v3.png",
     screenshots: [
-      { src: "/foodhouse/dashboard.png", alt: "Admin panel", portrait: false },
-      { src: "/foodhouse/add-delivery-location.png", alt: "Add delivery location interface", portrait: false },
-      { src: "/foodhouse/order-details.png", alt: "order details", portrait: false },
-      { src: "/foodhouse/sales-report.png", alt: "sales report", portrait: true },
-      { src: "/foodhouse/track-order.png", alt: "track order", portrait: true },
-      { src: "/foodhouse/product-details.png", alt: "product details", portrait: true },
+      { src: "/foodhouse/dashboard.png", alt: "FoodHouse operations dashboard", portrait: false },
+      { src: "/foodhouse/order-details.png", alt: "FoodHouse order details", portrait: false },
+      { src: "/foodhouse/product-details.png", alt: "FoodHouse product details", portrait: true },
+      { src: "/foodhouse/track-order.png", alt: "FoodHouse order tracking", portrait: true },
     ],
-    videoDemo: null,
   },
   vsorpay: {
+    number: "01",
+    category: "PAYMENTS / PLATFORM",
     title: "VsorPay",
-    subtitle: "Cross-Border Money Transfer Application",
+    subtitle: "Cross-border money transfer infrastructure",
     description:
-      "A cross-border money transfer platform designed to enable secure international transactions with a focus on reliability, compliance, and performance.",
+      "A cross-border money transfer platform designed around secure international transactions, settlement visibility, and the reliability people expect when money is moving.",
     challenge:
-      "Designing a scalable microservices architecture for secure international money transfers, implementing user verification workflows, and ensuring reliable settlement tracking across borders.",
+      "The platform needed a scalable service architecture, clear verification workflows, and dependable settlement tracking across borders without making the product feel complicated to use.",
     solution:
-      "Served as Team Lead guiding 4-5 engineers. Designed microservices architecture using Go with gRPC and Protobuf for inter-service communication. Implemented type-safe queries with SQLC and comprehensive testing using GoMock (40% coverage) on backend and Jest & Maestro on frontend. Built React Native/Expo mobile app and established automated CI/CD pipelines across all services.",
+      "Served as Team Lead for a 4–5 person engineering team. Designed Go microservices with gRPC and Protobuf, type-safe SQLC queries, automated pipelines, and a React Native/Expo client supported by Jest and Maestro coverage.",
     impact:
-      "Launched production payment platform with strongly typed backend architecture, comprehensive testing coverage reducing runtime errors, and automated deployment pipelines ensuring reliable cross-border transactions.",
-    technologies: [
-      "React Native",
-      "Expo",
-      "Go",
-      "gRPC",
-      "Protobuf",
-      "PostgreSQL",
-      "SQLC",
-      "GoMock",
-      "Jest",
-      "Maestro",
-      "AWS",
-      "CI/CD",
-    ],
+      "A payment platform foundation with strongly typed services, tested transaction workflows, and release practices built for dependable iteration.",
+    technologies: ["React Native", "Expo", "Go", "gRPC", "Protobuf", "PostgreSQL", "SQLC", "AWS", "CI/CD"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.vsorpay.android.iknite",
       ios: "https://apps.apple.com/us/app/vsorpay/id6448659878",
       web: "https://admindashboard.vsorpaytesting.xyz",
     },
-    github: "#",
-    image: "/vsorpay/cover.jpeg",
+    mockup: "/mockups/vsorpay-cross-platform-v2.png",
     screenshots: [
-      { src: "/vsorpay/dashboard.png", alt: "Payment dashboard", portrait: false },
-      { src: "/vsorpay/transactions.png", alt: "Transactions list", portrait: false },
-      { src: "/vsorpay/transaction-details-web.png", alt: "Transaction details", portrait: false },
-      { src: "/vsorpay/confirm-transaction-details.png", alt: "Confirm transaction details", portrait: true },
-      { src: "/vsorpay/payment-complete.png", alt: "Payment completed", portrait: true },
-      { src: "/vsorpay/transaction-details.png", alt: "Transaction details", portrait: true },
+      { src: "/vsorpay/dashboard.png", alt: "VsorPay payment dashboard", portrait: false },
+      { src: "/vsorpay/transaction-details-web.png", alt: "VsorPay transaction details", portrait: false },
+      { src: "/vsorpay/confirm-transaction-details.png", alt: "VsorPay confirmation screen", portrait: true },
+      { src: "/vsorpay/payment-complete.png", alt: "VsorPay completed payment", portrait: true },
     ],
-    videoDemo: null,
   },
   itamba: {
+    number: "03",
+    category: "LEGAL / OFFLINE-FIRST",
     title: "Itamba",
-    subtitle: "Offline-First Legal Research Platform",
+    subtitle: "Legal research without a reliable connection",
     description:
-      "An offline-first mobile application designed for lawyers and law students to access legal resources in low-connectivity environments with seamless synchronization between mobile and web data.",
+      "An offline-first legal information platform for lawyers and law students who need research to remain available when connectivity cannot be assumed.",
     challenge:
-      "Creating a mobile application that works seamlessly offline while maintaining data consistency, implementing complex offline-first data models, and enabling two-way synchronization between mobile and online platforms.",
+      "The mobile experience had to work offline while keeping data consistent across mobile and web. Sync could not be an afterthought: it was the product’s central promise.",
     solution:
-      "Led system architecture and data synchronization strategy as lead engineer. Built React Native/Expo mobile app with offline-first capabilities using Firebase for sync. Implemented Go backend to support mobile and web clients. Designed two-way synchronization with unsynced and synced collections, using timestamps to prioritize data. Web-added data flows directly to synced collection while mobile offline changes are processed server-side.",
+      "Led the architecture and synchronization strategy, building a React Native/Expo client, Go services, and Firebase-backed flows for unsynced and synced collections with timestamp-aware reconciliation.",
     impact:
-      "Solved complex offline/online data consistency challenges enabling uninterrupted legal content access regardless of connectivity. Delivered scalable sync system adaptable to future features.",
-    technologies: [
-      "React Native",
-      "Expo",
-      "Go",
-      "Firebase",
-      "PostgreSQL",
-      "AWS",
-      "Offline-First Architecture",
-      "Data Sync",
-    ],
+      "Uninterrupted legal content access in low-connectivity environments, with a synchronization model that can support future product features.",
+    technologies: ["React Native", "Expo", "Go", "Firebase", "PostgreSQL", "AWS", "Offline-first", "Data sync"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.iknite.itambamobile",
       ios: "https://apps.apple.com/us/app/itamba-legal/id6752248222",
       web: "https://itamba.net",
     },
-    github: "#",
-    image: "/itamba/cover.png",
+    mockup: "/mockups/itamba-cross-platform-v2.png",
     screenshots: [
-      { src: "/itamba/library.png", alt: "Library", portrait: true },
-      { src: "/itamba/article-details.png", alt: "Article details", portrait: true },
-      { src: "/itamba/notes.png", alt: "Notes", portrait: true },
-      { src: "/itamba/sign-in.png", alt: "Sign in", portrait: true },
-      { src: "/itamba/web-library.png", alt: "Web library", portrait: false },
-      { src: "/itamba/web-bookmarks.png", alt: "Web bookmarks", portrait: false },
+      { src: "/itamba/web-library.png", alt: "Itamba web library", portrait: false },
+      { src: "/itamba/web-bookmarks.png", alt: "Itamba web bookmarks", portrait: false },
+      { src: "/itamba/library.png", alt: "Itamba mobile library", portrait: true },
+      { src: "/itamba/article-details.png", alt: "Itamba article details", portrait: true },
     ],
-    videoDemo: null,
   },
   cassvita: {
+    number: "04",
+    category: "AGRICULTURE / OPERATIONS",
     title: "CassVita",
-    subtitle: "Agricultural Supply Chain Management System",
+    subtitle: "A clearer view of agricultural supply chains",
     description:
-      "A web-based system that helps agricultural companies manage farmers, track purchases, and monitor supply chain activities with visibility into operations through structured data and dashboards.",
+      "A web platform helping agricultural companies manage farmers, track purchases, and see the operational story inside their supply chain.",
     challenge:
-      "Building a flexible supply chain management system that supports evolving business requirements, enabling better operational tracking, and providing intuitive interfaces for stakeholders.",
+      "The system needed to remain understandable while the business requirements and operational data kept changing.",
     solution:
-      "Worked as Backend & Frontend Engineer designing and implementing backend APIs and data models with Node.js and MongoDB. Built Next.js dashboards and data visualization interfaces. Designed flexible data models supporting evolving agricultural business requirements. Collaborated with stakeholders to translate business needs into maintainable technical solutions.",
+      "Worked across backend APIs, data models, Next.js dashboards, and visual reporting interfaces, translating evolving stakeholder needs into maintainable product workflows.",
     impact:
-      "Delivered production supply chain platform enabling efficient farmer management, purchase tracking, and operational reporting. Built with flexible data models aligned to real-world agricultural workflows.",
-    technologies: ["Next.js", "Node.js", "MongoDB", "AWS", "Data Visualization", "REST APIs"],
-    links: {
-      android: "#",
-      ios: "#",
-      web: "https://app.cassvita.com",
-    },
-    github: "#",
-    image: "/cassvita/report.png",
+      "A flexible supply-chain platform for farmer management, purchase tracking, and operational reporting.",
+    technologies: ["Next.js", "Node.js", "MongoDB", "AWS", "Data visualization", "REST APIs"],
+    links: { android: "#", ios: "#", web: "https://app.cassvita.com" },
+    mockup: "/mockups/cassvita-dashboard-studio.png",
     screenshots: [
-      { src: "/cassvita/cover.png", alt: "Dashboard", portrait: false },
-      { src: "/cassvita/report.png", alt: "Report", portrait: false },
-      { src: "/cassvita/farmers.png", alt: "Farmer", portrait: false },
+      { src: "/cassvita/cover.png", alt: "CassVita dashboard", portrait: false },
+      { src: "/cassvita/report.png", alt: "CassVita report", portrait: false },
+      { src: "/cassvita/farmers.png", alt: "CassVita farmer management", portrait: false },
     ],
-    videoDemo: null,
   },
+} as const
+
+type Project = (typeof projects)[keyof typeof projects]
+
+function ExternalLinks({ project }: { project: Project }) {
+  const links = [
+    [project.links.android, Smartphone, "Play Store"],
+    [project.links.ios, Apple, "App Store"],
+    [project.links.web, Globe, "Web app"],
+  ] as const
+
+  return (
+    <div className="portfolio-detail-links">
+      {links.map(([href, Icon, label]) => (
+        <a key={label} href={href === "#" ? undefined : href} target={href === "#" ? undefined : "_blank"} rel="noopener noreferrer" className={href === "#" ? "is-disabled" : ""}>
+          <Icon aria-hidden="true" size={16} /> {label}
+        </a>
+      ))}
+    </div>
+  )
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const project = projects[slug as keyof typeof projects]
-  const hasLink = (url?: string) => Boolean(url && url !== "#")
-
-  if (!project) {
-    return (
-      <main className="min-h-screen">
-        <section className="max-w-6xl mx-auto px-6 py-20">
-          <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-          <Link href="/projects">
-            <Button className="gap-2">
-              <ArrowLeft className="w-4 h-4" /> Back to Projects
-            </Button>
-          </Link>
-        </section>
-      </main>
-    )
-  }
+  if (!project) notFound()
 
   return (
-    <main className="min-h-screen">
-      {/* Header */}
-      <section className="max-w-6xl mx-auto px-6 py-12">
-        <Link href="/projects">
-          <Button variant="ghost" className="gap-2 mb-8">
-            <ArrowLeft className="w-4 h-4" /> Back to Projects
-          </Button>
-        </Link>
-
-        <div className="space-y-4 mb-12">
-          <p className="text-sm font-bold text-primary uppercase tracking-wide">Case Study</p>
-          <h1 className="text-5xl md:text-6xl font-bold">{project.title}</h1>
-          <p className="text-xl text-foreground/60">{project.subtitle}</p>
-        </div>
-
-        {/* Main Image */}
-        <div className="relative overflow-hidden rounded-xl border border-border/50 bg-card/50 aspect-video flex items-center justify-center">
-          <Image
-            src={project.image || "/placeholder.svg"}
-            alt={project.title}
-            fill
-            priority
-            sizes="(min-width: 1024px) 768px, 100vw"
-            className="object-cover"
-          />
-        </div>
-      </section>
-
-      {/* Content */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Main Content */}
-          <div className="md:col-span-2 space-y-12">
-            {/* Overview */}
-            <div className="space-y-4">
-              <h2 className="text-3xl font-bold">Overview</h2>
-              <p className="text-lg text-foreground/70 leading-relaxed">{project.description}</p>
-            </div>
-
-            {/* Challenge, Solution, Impact */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Challenge</h3>
-                <p className="text-foreground/70 leading-relaxed">{project.challenge}</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Solution</h3>
-                <p className="text-foreground/70 leading-relaxed">{project.solution}</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Impact</h3>
-                <p className="text-foreground/70 leading-relaxed">{project.impact}</p>
-              </div>
-            </div>
-
-            {/* Screenshots */}
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold">Screenshots</h2>
-              <div className="grid md:grid-cols-3 gap-6">
-                {project.screenshots.map((screenshot, index) => (
-                  <Dialog key={index}>
-                    <DialogTrigger asChild>
-                      <button
-                        type="button"
-                        aria-label={`View screenshot: ${screenshot.alt}`}
-                        className="group relative w-full aspect-video cursor-pointer overflow-hidden rounded-xl border border-border/50 bg-card/50 hover:border-primary/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      >
-                        <Image
-                          src={screenshot.src || "/placeholder.svg"}
-                          alt={screenshot.alt}
-                          fill
-                          sizes="(min-width: 768px) 33vw, 100vw"
-                          className="object-contain"
-                        />
-                        <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/20" />
-                      </button>
-                    </DialogTrigger>
-                    {/* Lightbox (large, but not fullscreen) */}
-                    <DialogContent className="w-[90vw] h-[90dvh] max-w-none sm:max-w-none border-0 bg-black p-0 overflow-hidden **:data-[slot=dialog-close]:text-white **:data-[slot=dialog-close]:bg-black/40 **:data-[slot=dialog-close]:hover:bg-black/60 **:data-[slot=dialog-close]:opacity-100">
-                      <DialogTitle className="sr-only">{screenshot.alt}</DialogTitle>
-                      <div className="h-full w-full flex items-center justify-center bg-black">
-                        <img
-                          src={screenshot.src || "/placeholder.svg"}
-                          alt={screenshot.alt}
-                          className={
-                            screenshot.portrait
-                              ? "h-full w-full object-contain aspect-video"
-                              : "w-full h-full object-contain"
-                          }
-                        />
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                ))}
-              </div>
-            </div>
-
-            {/* Video Demo */}
-            {project.videoDemo && (
-              <div className="space-y-6">
-                <h2 className="text-3xl font-bold">Video Demo</h2>
-                <div className="relative overflow-hidden rounded-xl border border-border/50 bg-card/50 aspect-video">
-                  <iframe
-                    className="w-full h-full"
-                    src={project.videoDemo}
-                    title={`${project.title} Demo`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
-            )}
+    <main className="portfolio-page">
+      <section className="portfolio-shell portfolio-detail-hero">
+        <Link href="/projects" className="portfolio-back-link"><ArrowLeft aria-hidden="true" size={17} /> All work</Link>
+        <div className="portfolio-detail-heading">
+          <div>
+            <p className="portfolio-project-number">.{project.number}</p>
+            <p className="portfolio-kicker">{project.category}</p>
+            <h1 className="portfolio-page-title">{project.title}</h1>
+            <p className="portfolio-detail-subtitle">{project.subtitle}</p>
           </div>
-
-          {/* Sidebar */}
-          <div className="space-y-8">
-            {/* Technologies */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold">Technologies</h3>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 bg-primary/20 text-primary text-sm rounded-full border border-primary/30"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Links */}
-            <div className="flex flex-wrap items-center gap-2">
-              {hasLink(project.links?.android) ? (
-                <Button asChild size="sm" className="gap-2">
-                  <a href={project.links.android} target="_blank" rel="noopener noreferrer">
-                    <Smartphone className="w-4 h-4" /> Play Store
-                  </a>
-                </Button>
-              ) : (
-                <Button disabled size="sm" className="gap-2">
-                  <Smartphone className="w-4 h-4" /> Play Store
-                </Button>
-              )}
-
-              {hasLink(project.links?.ios) ? (
-                <Button asChild size="sm" className="gap-2">
-                  <a href={project.links.ios} target="_blank" rel="noopener noreferrer">
-                    <Apple className="w-4 h-4" /> App Store
-                  </a>
-                </Button>
-              ) : (
-                <Button disabled size="sm" className="gap-2">
-                  <Apple className="w-4 h-4" /> App Store
-                </Button>
-              )}
-
-              {hasLink(project.links?.web) ? (
-                <Button asChild size="sm" className="gap-2">
-                  <a href={project.links.web} target="_blank" rel="noopener noreferrer">
-                    <Globe className="w-4 h-4" /> Web App
-                  </a>
-                </Button>
-              ) : (
-                <Button disabled size="sm" className="gap-2">
-                  <Globe className="w-4 h-4" /> Web App
-                </Button>
-              )}
-
-              <Button asChild size="sm" variant="outline" className="gap-2 bg-transparent">
-                <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  <Github className="w-4 h-4" /> Code
-                </a>
-              </Button>
-            </div>
-          </div>
+          <p className="portfolio-detail-intro">{project.description}</p>
+        </div>
+        <div className="portfolio-detail-visual">
+          <Image src={project.mockup} alt={`${project.title} product composition`} fill priority sizes="(max-width: 900px) 100vw, 80vw" />
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-card/50 py-20">
-        <div className="max-w-3xl mx-auto px-6 text-center space-y-8">
-          <h2 className="text-4xl font-bold">Interested in a Project?</h2>
-          <p className="text-lg text-foreground/70">Let's discuss how I can help bring your ideas to life.</p>
-          <Link href="/contact">
-            <Button size="lg">Get in Touch</Button>
-          </Link>
+      <section className="portfolio-detail-body portfolio-shell">
+        <div className="portfolio-detail-story">
+          <div className="portfolio-story-block"><p className="portfolio-kicker">01 / THE PROBLEM</p><h2>Make the hard part feel dependable.</h2><p>{project.challenge}</p></div>
+          <div className="portfolio-story-block"><p className="portfolio-kicker">02 / THE WORK</p><h2>Good systems leave room for people.</h2><p>{project.solution}</p></div>
+          <div className="portfolio-story-block"><p className="portfolio-kicker">03 / THE RESULT</p><h2>Useful is a technical outcome.</h2><p>{project.impact}</p></div>
+        </div>
+        <aside className="portfolio-detail-aside">
+          <div><p className="portfolio-kicker">ROLE / TOOLKIT</p><div className="portfolio-tech-list">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+          <ExternalLinks project={project} />
+          <a className="portfolio-detail-code-link" href="https://github.com/rouclec" target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" size={16} /> GitHub <ArrowUpRight aria-hidden="true" size={16} /></a>
+        </aside>
+      </section>
+
+      <section className="portfolio-shell portfolio-screenshot-section">
+        <div className="portfolio-section-heading"><div><p className="portfolio-kicker">IN THE PRODUCT</p><h2 className="portfolio-section-title">A closer look.</h2></div><p className="portfolio-section-copy">The screens are part of the system too.</p></div>
+        <div className="portfolio-screenshot-grid">
+          {project.screenshots.map((screenshot) => (
+            <figure className={`portfolio-screenshot ${screenshot.portrait ? "is-portrait" : ""}`} key={screenshot.src}>
+              <Image src={screenshot.src} alt={screenshot.alt} fill sizes="(max-width: 700px) 100vw, 50vw" />
+              <figcaption>{screenshot.alt}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
+
+      <section className="portfolio-page-cta"><div className="portfolio-shell portfolio-cta-row"><div><p className="portfolio-kicker">NEXT STEP</p><h2 className="portfolio-cta-title">Have a difficult system to make clearer?</h2></div><Link className="portfolio-primary-button" href="/contact">Let&apos;s talk <ArrowUpRight aria-hidden="true" size={18} /></Link></div></section>
     </main>
   )
 }

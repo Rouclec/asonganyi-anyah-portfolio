@@ -1,15 +1,23 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { Download, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "@/providers/theme-provider"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
   const { theme, toggleTheme } = useTheme()
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const links = [
     { href: "/projects", label: "Work" },
@@ -20,9 +28,9 @@ export function Navigation() {
   const isActive = (href: string) => pathname.startsWith(href)
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#d7e2ec] bg-background">
+    <nav className={`portfolio-navigation sticky top-0 z-50 border-b transition-colors duration-500 ${isScrolled ? "is-scrolled" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
-        <Link href="/" className="text-2xl font-black tracking-[-0.08em] text-[#16375c] transition-colors hover:text-primary">
+        <Link href="/" className="portfolio-navigation-mark text-2xl font-black tracking-[-0.08em] transition-colors">
           AA
         </Link>
 
@@ -48,7 +56,7 @@ export function Navigation() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleTheme}
-            className="rounded-lg p-2 transition-colors hover:bg-card"
+            className="portfolio-navigation-action rounded-lg p-2 transition-colors"
             aria-label="Toggle theme"
             title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
@@ -56,7 +64,7 @@ export function Navigation() {
           </button>
 
           <button
-            className="rounded-lg p-2 transition-colors hover:bg-card md:hidden"
+            className="portfolio-navigation-action rounded-lg p-2 transition-colors md:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
@@ -67,7 +75,7 @@ export function Navigation() {
       </div>
 
       {isOpen && (
-        <div className="border-t border-[#d7e2ec] bg-background md:hidden">
+        <div className="portfolio-navigation-mobile border-t md:hidden">
           <div className="space-y-4 px-6 py-5">
             {links.map((link) => (
               <Link
