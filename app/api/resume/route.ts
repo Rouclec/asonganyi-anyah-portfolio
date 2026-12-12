@@ -4,7 +4,7 @@ import path from "node:path";
 export const runtime = "nodejs";
 
 export async function GET() {
-  const resumePath = path.join(process.cwd(), "public", "assets", "resume.pdf");
+  const resumePath = path.join(process.cwd(), "public", "assets", "resume-current.pdf");
     const downloadName = "Asonganyi Rouclec Forsamp Anyah Resume.pdf";
   const downloadNameEncoded = encodeURIComponent(downloadName);
 
