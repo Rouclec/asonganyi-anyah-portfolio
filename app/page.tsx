@@ -14,11 +14,12 @@ const projects: Array<{
   mockup: string
   href: string
 }> = [
-  { number: "01", category: "OFFLINE-FIRST", title: "Itamba", subtitle: "Legal research anywhere", stack: "Sync · mobile · web", mockup: "/mockups/itamba-cross-platform-v2.png", href: "/projects/itamba" },
-  { number: "02", category: "VOTING / EVENTS", title: "CliqVotes", subtitle: "Voting, payments, live campaigns", stack: "Realtime · MoMo · Host HQ", mockup: "/mockups/cliqvotes-cross-platform-v8-clean.png", href: "/projects/cliqvotes" },
-  { number: "03", category: "PAYMENTS", title: "VsorPay", subtitle: "Cross-border transfers", stack: "Go · gRPC · reliability", mockup: "/mockups/vsorpay-cross-platform-v2.png", href: "/projects/vsorpay" },
-  { number: "04", category: "OPERATIONS", title: "FoodHouse", subtitle: "Orders, vendors, delivery", stack: "Go · WebSockets · AWS", mockup: "/mockups/foodhouse-cross-platform-v3.png", href: "/projects/foodhouse" },
-  { number: "05", category: "AGRICULTURE / OPERATIONS", title: "CassVita", subtitle: "Data and field operations", stack: "Node · MongoDB · dashboards", mockup: "/mockups/cassvita-dashboard-studio.png", href: "/projects/cassvita" },
+  { number: "01", category: "OPERATIONS", title: "FoodHouse", subtitle: "Orders, vendors, delivery", stack: "Go · WebSockets · AWS", mockup: "/mockups/foodhouse-cross-platform-v3.png", href: "/projects/foodhouse" },
+  { number: "02", category: "FOOD / ORDER OPERATIONS", title: "Omala Kitchen", subtitle: "WhatsApp-first kitchen commerce", stack: "Web · operations · WhatsApp", mockup: "/mockups/omala-kitchen-final.png", href: "/projects/omala" },
+  { number: "03", category: "VOTING / EVENTS", title: "CliqVotes", subtitle: "Voting, payments, live campaigns", stack: "Realtime · MoMo · Host HQ", mockup: "/mockups/cliqvotes-cross-platform-v8-clean.png", href: "/projects/cliqvotes" },
+  { number: "04", category: "PAYMENTS", title: "VsorPay", subtitle: "Cross-border transfers", stack: "Go · gRPC · reliability", mockup: "/mockups/vsorpay-cross-platform-v2.png", href: "/projects/vsorpay" },
+  { number: "05", category: "OFFLINE-FIRST", title: "Itamba", subtitle: "Legal research anywhere", stack: "Sync · mobile · web", mockup: "/mockups/itamba-cross-platform-v2.png", href: "/projects/itamba" },
+  { number: "06", category: "AGRICULTURE / OPERATIONS", title: "CassVita", subtitle: "Data and field operations", stack: "Node · MongoDB · dashboards", mockup: "/mockups/cassvita-dashboard-studio.png", href: "/projects/cassvita" },
 ]
 
 function ProjectVisual({ project }: { project: (typeof projects)[number] }) {
@@ -147,7 +148,7 @@ export default function Home() {
         <p className="portfolio-section-copy">A few signals from the work so far.</p>
         <div className="portfolio-metrics-grid">
           <div className="portfolio-metric"><strong><CountUp value={8000} suffix="+" /></strong><span>HOURS BUILDING SOFTWARE</span></div>
-          <div className="portfolio-metric"><strong><CountUp value={5} /></strong><span>FEATURED PLATFORMS</span></div>
+          <div className="portfolio-metric"><strong><CountUp value={6} /></strong><span>FEATURED PLATFORMS</span></div>
           <div className="portfolio-metric"><strong><CountUp value={5} prefix="4–" startAt={4} /></strong><span>ENGINEERS GUIDED</span></div>
           <div className="portfolio-metric"><strong><CountUp value={3} /></strong><span>FOCUS AREAS</span></div>
         </div>

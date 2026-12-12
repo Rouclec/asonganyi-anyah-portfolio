@@ -5,18 +5,18 @@ import { notFound } from "next/navigation"
 
 const projects = {
   itamba: {
-    number: "01",
+    number: "05",
     category: "LEGAL / OFFLINE-FIRST",
     title: "Itamba",
     subtitle: "Legal research without a reliable connection",
     description:
-      "An offline-first legal information platform for lawyers and law students who need research to remain available when connectivity cannot be assumed — on mobile and on the web.",
+      "Itamba is a legal research product for lawyers and law students. It brings a searchable library, saved material and article reading to web and mobile, including when the connection is unreliable.",
     challenge:
-      "The product had to work offline while keeping data consistent across mobile and web. Sync could not be an afterthought: it was the product’s central promise.",
+      "Legal research does not stop when the network does. The app needs to keep content available offline and sync changes safely when the connection returns, without making the user think about the sync process.",
     solution:
-      "Led mobile architecture and synchronization strategy with React Native/Expo, contributed to the web app experience, and collaborated with design on Figma-to-production UI. Backend involvement was lighter; the heavier lift was client architecture, sync behavior, and polished responsive surfaces for launch.",
+      "I led the React Native architecture and the sync work, helped shape the web experience, and worked closely with design to turn the screens into a usable product. I spent more time on the client side than the backend here.",
     impact:
-      "Uninterrupted legal content access in low-connectivity environments, with a synchronization model that can support future product features. Live at itamba.net as the product prepares for market.",
+      "The product keeps legal content available in low-connectivity situations and is live at itamba.net as the team prepares the wider launch.",
     technologies: ["React Native", "Expo", "Web", "Go", "Firebase", "PostgreSQL", "Offline-first", "Data sync"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.iknite.itambamobile",
@@ -32,18 +32,18 @@ const projects = {
     ],
   },
   cliqvotes: {
-    number: "02",
+    number: "03",
     category: "VOTING / EVENTS",
     title: "CliqVotes",
     subtitle: "Voting, payments, and live campaigns",
     description:
-      "A platform for awards and festival voting — fans vote on the web or WhatsApp, payments stay visible, and organizers run campaigns from Host HQ.",
+      "CliqVotes runs voting for awards and festivals. It supports public event pages, categories and nominees, web and WhatsApp voting, Mobile Money checkout, receipts and a Host HQ for organisers.",
     challenge:
-      "Event voting has to feel instant for fans and trustworthy for organizers: payments, receipts, categories/nominees, and a control room that still works when traffic spikes.",
+      "The same event has two very different needs: voting should be quick for fans, while organisers need confidence in nominees, payments, categories and campaign status. The platform keeps both sides consistent during live campaigns.",
     solution:
-      "Built and iterated on the public voting experience and Host HQ operations surfaces, including campaign setup, category/nominee management, and admin overview for payments and live events. Worked from design systems into pixel-accurate UI alongside designers.",
+      "I wrote and maintained a large part of the public voting and Host HQ code. I worked on campaign setup, categories and nominees, payments, admin views and the interface fans actually use.",
     impact:
-      "Completed CliqVotes campaigns recorded 64,577 votes and 2,852 successful payments across CIMFEST and CITAL. The public demo keeps those results separate from its illustrative event content.",
+      "The platform has supported real campaigns, including CIMFEST and CITAL. Completed campaigns shown here recorded 64,577 votes and 2,852 successful payments.",
     technologies: ["Next.js", "Realtime", "Mobile Money", "Payments", "Host HQ", "Admin analytics"],
     links: {
       android: "#",
@@ -59,18 +59,18 @@ const projects = {
     ],
   },
   vsorpay: {
-    number: "03",
+    number: "04",
     category: "PAYMENTS / PLATFORM",
     title: "VsorPay",
     subtitle: "Cross-border money transfer infrastructure",
     description:
-      "A cross-border money transfer platform designed around secure international transactions, settlement visibility, and the reliability people expect when money is moving.",
+      "VsorPay is a cross-border money transfer product. It combines mobile onboarding, recipient management, estimates, transaction confirmation, payout status and an admin dashboard for the team behind the transfers.",
     challenge:
-      "The platform needed a scalable service architecture, clear verification workflows, and dependable settlement tracking across borders without making the product feel complicated to use.",
+      "Moving money across borders creates several points where users can lose confidence: identity checks, fees, exchange rates, transaction states and delivery status. Each step needs to be clear to the customer and traceable by the operations team.",
     solution:
-      "Served as Team Lead for a 4–5 person engineering team. Designed Go microservices with gRPC and Protobuf, type-safe SQLC queries, automated pipelines, and a React Native/Expo client supported by Jest and Maestro coverage. Collaborated with design on Figma-to-production UI.",
+      "I led the engineering team, shaped the Go and gRPC service architecture, worked on the React Native app, and set up the testing and delivery workflow. I also stayed close to the interface, not just the services behind it.",
     impact:
-      "A payment platform foundation with strongly typed services, tested transaction workflows, and release practices built for dependable iteration.",
+      "The result is a live mobile product with a supporting admin dashboard and a stronger foundation for reliable transfers.",
     technologies: ["React Native", "Expo", "Go", "gRPC", "Protobuf", "PostgreSQL", "SQLC", "AWS", "CI/CD"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.vsorpay.android.iknite",
@@ -86,18 +86,18 @@ const projects = {
     ],
   },
   foodhouse: {
-    number: "04",
+    number: "01",
     category: "LOGISTICS / REAL-TIME",
     title: "FoodHouse",
     subtitle: "The operational layer behind delivery",
     description:
-      "A multi-platform foodstuff delivery system connecting buyers and sellers through a practical mobile experience and an operations dashboard built for the work behind every order.",
+      "FoodHouse is a foodstuff delivery product connecting buyers, vendors and riders. It brings ordering, vendor listings, delivery status, payments and operations into one flow across mobile and web.",
     challenge:
-      "The product had to keep buyers, vendors, and delivery operations moving together while orders changed in real time. That meant live status updates, inventory awareness, delivery locations, and payments across mobile and web.",
+      "Orders move through several people at once: the buyer, the vendor and the rider. The system needs live status updates, delivery context, inventory awareness and payment state without leaving the operations team guessing what happens next.",
     solution:
-      "Led end-to-end development of React Native and Expo apps, Go services with REST and WebSocket support, and a Next.js admin dashboard. I also helped shape the AWS infrastructure, CI/CD workflow, and review practices that kept the system maintainable as the team grew.",
+      "I handled the architecture and most of the implementation: React Native apps, Go services, the Next.js dashboard, real-time updates, AWS infrastructure and the CI/CD setup.",
     impact:
-      "A multi-platform delivery ecosystem with clearer operational visibility, real-time order updates, and a foundation the team could continue extending.",
+      "People used the product to place and receive real orders. During the CIMFEST 2025 public beta, the items sold were worth more than 400,000 XAF.",
     technologies: ["React Native", "Expo", "Go", "Next.js", "PostgreSQL", "WebSockets", "AWS", "CI/CD"],
     links: {
       android: "https://play.google.com/store/apps/details?id=com.foodhousecmr.foodhouse",
@@ -112,19 +112,42 @@ const projects = {
       { src: "/foodhouse/track-order.png", alt: "FoodHouse order tracking", portrait: true },
     ],
   },
+  omala: {
+    number: "02",
+    category: "FOOD / ORDER OPERATIONS",
+    title: "Omala Kitchen",
+    subtitle: "WhatsApp-first kitchen commerce",
+    description:
+      "Omala Kitchen is a food-ordering product for home kitchens. It includes a public menu, product details, checkout, order tracking, a kitchen dashboard, an operations view and a WhatsApp-assisted ordering path.",
+    challenge:
+      "The customer and kitchen sides need to stay connected: a customer needs to know what they ordered and where it is, while the kitchen needs a clear queue and simple status changes from pending to delivered.",
+    solution:
+      "I built the product from the ground up: the public ordering flow, kitchen dashboard, order status changes, delivery context and the WhatsApp-assisted path.",
+    impact:
+      "The product covers the full path from payment through preparation to delivery, with the customer and kitchen seeing the right information at each step. It has delivered 50+ orders, served 30+ customers and partnered with five local kitchens.",
+    technologies: ["Next.js", "React", "Operations UI", "Order tracking", "WhatsApp", "Real-time status"],
+    links: { android: "#", ios: "#", web: "#" },
+    mockup: "/mockups/omala-kitchen-final.png",
+    screenshots: [
+      { src: "/omala/ordering-flow.png", alt: "Omala public mobile ordering flow", portrait: true },
+      { src: "/omala/order-tracking.png", alt: "Omala customer order tracking", portrait: true },
+      { src: "/omala/operations-view.jpg", alt: "Omala kitchen operations view", portrait: false },
+      { src: "/omala/dashboard.jpg", alt: "Omala kitchen dashboard", portrait: false },
+    ],
+  },
   cassvita: {
-    number: "05",
+    number: "06",
     category: "AGRICULTURE / OPERATIONS",
     title: "CassVita",
     subtitle: "A clearer view of agricultural supply chains",
     description:
-      "A web platform helping agricultural companies manage farmers, track purchases, and see the operational story inside their supply chain.",
+      "CassVita is an operations platform for an agricultural business. It brings farmer records, purchases, field data and reporting into one place so the team can see what is happening across the supply chain.",
     challenge:
-      "The system needed to remain understandable while the business requirements and operational data kept changing.",
+      "The business is growing and information is spread across different workflows. The product needs to make everyday work easier to follow while still adapting to changing requirements and reporting needs.",
     solution:
-      "Worked across backend APIs, data models, Next.js dashboards, and visual reporting interfaces, translating evolving stakeholder needs into maintainable product workflows.",
+      "I worked across the APIs, data models, Next.js dashboards and reporting screens, translating new requirements into working product flows.",
     impact:
-      "A flexible supply-chain platform for farmer management, purchase tracking, and operational reporting.",
+      "The team got a clearer way to manage farmers, purchases and the day-to-day operational picture.",
     technologies: ["Next.js", "Node.js", "MongoDB", "AWS", "Data visualization", "REST APIs"],
     links: { android: "#", ios: "#", web: "#" },
     mockup: "/mockups/cassvita-dashboard-studio.png",
@@ -181,9 +204,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
       <section className="portfolio-detail-body portfolio-shell">
         <div className="portfolio-detail-story">
-          <div className="portfolio-story-block"><p className="portfolio-kicker">01 / THE PROBLEM</p><h2>Make the hard part feel dependable.</h2><p>{project.challenge}</p></div>
-          <div className="portfolio-story-block"><p className="portfolio-kicker">02 / THE WORK</p><h2>Good systems leave room for people.</h2><p>{project.solution}</p></div>
-          <div className="portfolio-story-block"><p className="portfolio-kicker">03 / THE RESULT</p><h2>Useful is a technical outcome.</h2><p>{project.impact}</p></div>
+          <div className="portfolio-story-block"><p className="portfolio-kicker">01 / WHAT NEEDED TO WORK</p><h2>The problem to solve.</h2><p>{project.challenge}</p></div>
+          <div className="portfolio-story-block"><p className="portfolio-kicker">02 / WHERE I GOT HANDS-ON</p><h2>Where I got hands-on.</h2><p>{project.solution}</p></div>
+          <div className="portfolio-story-block"><p className="portfolio-kicker">03 / WHAT CAME OUT OF IT</p><h2>What the work became.</h2><p>{project.impact}</p></div>
         </div>
         <aside className="portfolio-detail-aside">
           <div><p className="portfolio-kicker">ROLE / TOOLKIT</p><div className="portfolio-tech-list">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
@@ -193,7 +216,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       </section>
 
       <section className="portfolio-shell portfolio-screenshot-section">
-        <div className="portfolio-section-heading"><div><p className="portfolio-kicker">IN THE PRODUCT</p><h2 className="portfolio-section-title">A closer look.</h2></div><p className="portfolio-section-copy">The screens are part of the system too.</p></div>
+        <div className="portfolio-section-heading"><div><p className="portfolio-kicker">IN THE PRODUCT</p><h2 className="portfolio-section-title">A few screens from the work.</h2></div><p className="portfolio-section-copy">These are a few screens from the product.</p></div>
         <div className="portfolio-screenshot-grid">
           {project.screenshots.map((screenshot) => (
             <figure className={`portfolio-screenshot ${screenshot.portrait ? "is-portrait" : ""}`} key={screenshot.src}>
@@ -204,7 +227,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      <section className="portfolio-page-cta"><div className="portfolio-shell portfolio-cta-row"><div><p className="portfolio-kicker">NEXT STEP</p><h2 className="portfolio-cta-title">Have a difficult system to make clearer?</h2></div><Link className="portfolio-primary-button" href="/contact">Let&apos;s talk <ArrowUpRight aria-hidden="true" size={18} /></Link></div></section>
+      <section className="portfolio-page-cta"><div className="portfolio-shell portfolio-cta-row"><div><p className="portfolio-kicker">NEXT STEP</p><h2 className="portfolio-cta-title">Have a product that needs to work better?</h2></div><Link className="portfolio-primary-button" href="/contact">Let&apos;s talk <ArrowUpRight aria-hidden="true" size={18} /></Link></div></section>
     </main>
   )
 }
